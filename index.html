@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI运营就业班 H5海报</title>
+    <style>
+        /* 基础重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #010010; /* 全局海报背景色值 #010010 */
+            color: #cbd5e1;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        /* H5容器限制，自适应移动端 */
+        .h5-container {
+            width: 100%;
+            max-width: 480px;
+            background-color: #010010; /* 容器底色 #010010 */
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+            position: relative;
+            overflow: hidden;
+            padding-bottom: 50px;
+        }
+
+        /* ==========================================
+           🌟 顶部主视觉区 - 主视觉(标题及元数据)重新放置于底图(input_file_21.png)上
+           ========================================== */
+        .hero {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4; 
+            background-image: url('input_file_21.png'); /* 主视觉背景底图 */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 45px 24px 24px 24px;
+            /* 保证底图100%纯净展现，无遮挡色块 */
+        }
+
+        /* 标题与副标题位置 - 置于光束上方 */
+        .hero-header {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        /* 🌟 大字号与偏折射感的晶体渐变标题 (去除了文字投影 text-shadow) */
+        .hero-title {
+            font-size: 44px; /* 标题字号调大 */
+            font-weight: 900;
+            letter-spacing: 4px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 10%, #e0a5ff 60%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none; /* 去除标题文案投影 */
+            margin-bottom: 14px;
+        }
+        /* 去除了副标题文字投影 */
+        .hero-subtitle {
+            font-size: 13px;
+            color: #ffffff;
+            letter-spacing: 1px;
+            font-weight: 400;
+            text-shadow: none; /* 去除副标题文案投影 */
+            opacity: 0.9;
+        }
+
+        /* 底部元数据栏 */
+        .hero-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 16px;
+            backdrop-filter: blur(2px);
+        }
+        .meta-item {
+            text-align: left;
+        }
+        .meta-label {
+            font-size: 9px;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+        }
+        .meta-val {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        /* 通用板块外边距 */
+        .section {
+            padding: 35px 20px 10px 20px;
+        }
+
+        /* 模块标题样式 (复刻参考图) */
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 24px;
+            width: 100%;
+        }
+        .module-title-left {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+        .module-cn {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(180deg, #ffffff 40%, #e879f9 100%); 
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+        .module-en {
+            font-size: 11px;
+            font-weight: 300;
+            color: #4b4b68; 
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+        .module-title-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        .module-part-tag {
+            font-size: 9px;
+            font-weight: 800;
+            color: #06060f;
+            background: linear-gradient(90deg, #f5f3ff 0%, #fbcfe8 100%); 
+            padding: 2.5px 7px;
+            border-radius: 3px;
+            letter-spacing: 1px;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .module-part-sub {
+            font-size: 7px;
+            color: #3f3f5a;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        /* 每周课程标题 (复刻图9科技蓝色横幅) */
+        .week-section-header {
+            background: linear-gradient(90deg, #091240 0%, #1e40af 50%, #1d4ed8 100%);
+            border-left: 4px solid #3b82f6; 
+            padding: 11px 16px;
+            border-radius: 2px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin-top: 35px;
+            margin-bottom: 24px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+        }
+
+        /* 经典的纯数字大纲标识 */
+        .syllabus-item {
+            margin-bottom: 22px;
+        }
+        .syllabus-item-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+        .item-num {
+            font-size: 18px; /* 纯数字，大字清爽 */
+            font-weight: 700;
+            color: #ffffff;
+            font-family: system-ui;
+            line-height: 1;
+            opacity: 0.9;
+        }
+        .item-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+        .syllabus-item-desc {
+            font-size: 12px;
+            color: #94a3b8;
+            opacity: 0.75;
+            line-height: 1.6;
+            padding-left: 32px; 
+        }
+
+        /* 额外福利 */
+        .extra-box {
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.08) 0%, rgba(18, 16, 35, 0.4) 100%);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .extra-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        .extra-item:last-child {
+            margin-bottom: 0;
+        }
+        .extra-icon {
+            font-size: 11px;
+            font-weight: 700;
+            color: #a78bfa;
+            background: rgba(167, 139, 250, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: 10px;
+            font-family: monospace;
+            white-space: nowrap;
+        }
+        .extra-text h4 {
+            font-size: 13px;
+            color: #ffffff;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+        .extra-text p {
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.5;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="h5-container">
+        
+        <!-- 🌟 1. 顶部主视觉区 - 已删除最上方的 FANSEN CAREER 文本 -->
+        <div class="hero">
+            <div class="hero-header">
+                <h1 class="hero-title">AI运营就业班</h1>
+                <p class="hero-subtitle">抓住AI红利期，下一个高薪运营就是你</p>
+            </div>
+
+            <!-- 底部元数据栏 -->
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <p class="meta-label">TIME</p>
+                    <p class="meta-val">随到随学</p>
+                </div>
+                <div class="meta-item">
+                    <p class="meta-label">ADD</p>
+                    <p class="meta-val">线上带教</p>
+                </div>
+                <div class="meta-item">
+                    <p class="meta-label">MENTOR</p>
+                    <p class="meta-val">双大厂导师</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 课程大纲区 -->
+        <div class="section">
+            <div class="module-header">
+                <div class="module-title-left">
+                    <span class="module-cn">课程大纲</span>
+                    <span class="module-en">COURSE SYLLABUS</span>
+                </div>
+                <div class="module-title-right">
+                    <span class="module-part-tag">PART 1</span> 
+                    <span class="module-part-sub">ai operations</span>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 第一周 · 0基础转行运营的基本功
+                 ========================================== -->
+            <div class="week-section-header">
+                第一周 · 0基础转行运营的基本功
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">01</span>
+                    <span class="item-name">运营行业的工作内容有哪些</span>
+                </div>
+                <p class="syllabus-item-desc">全景拆解运营岗位的核心职责，帮你在入行前就建立清晰的职业认知地图。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">02</span>
+                    <span class="item-name">运营行业日常的工作流程</span>
+                </div>
+                <p class="syllabus-item-desc">还原运营人一天的真实工作节奏，让你提前感受岗位状态，不再靠想象入行。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">03</span>
+                    <span class="item-name">运营行业团队构成</span>
+                </div>
+                <p class="syllabus-item-desc">搞清楚运营团队里谁和谁协作、谁汇报谁，快速找到自己的定位与上升路径。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">04</span>
+                    <span class="item-name">0经验同学转行如何选择行业</span>
+                </div>
+                <p class="syllabus-item-desc">用实用框架筛选最适合新人切入的行业赛道，避开难上手的坑，选对起点。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">05</span>
+                    <span class="item-name">可投递的运营高薪岗位</span>
+                </div>
+                <p class="syllabus-item-desc">梳理新人也能够得着的高薪运营职位，明确目标岗位，让求职方向更精准。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">06</span>
+                    <span class="item-name">运营行业调研和竞品调研</span>
+                </div>
+                <p class="syllabus-item-desc">掌握系统性的行业调研方法，学会从竞品中提炼可复用的运营策略和选题灵感。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">07</span>
+                    <span class="item-name">选题方法和爆款选题库的搭建</span>
+                </div>
+                <p class="syllabus-item-desc">从零搭建属于自己的选题素材库，让每次出内容都有弹药、不再为没灵感发愁。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">08</span>
+                    <span class="item-name">了解平台规则并应对违规限流方法</span>
+                </div>
+                <p class="syllabus-item-desc">读懂各平台的内容规则红线，学会在合规范围内最大化账号曝光与流量表现。</p>
+            </div>
+
+
+            <!-- ==========================================
+                 第二周 · 图文内容专项
+                 ========================================== -->
+            <div class="week-section-header">
+                第二周 · 图文内容专项
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">01</span>
+                    <span class="item-name">图文内容拆解和制作过程</span>
+                </div>
+                <p class="syllabus-item-desc">手把手拆解一篇高赞图文的底层结构，让你摸清爆款逻辑、上手就能模仿复现。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">02</span>
+                    <span class="item-name">图文内容在商业中的应用思路</span>
+                </div>
+                <p class="syllabus-item-desc">跳出"发内容"视角，理解图文如何在引流、种草、转化等商业链路中发挥作用。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">03</span>
+                    <span class="item-name">私域引流与线索路径转化方法</span>
+                </div>
+                <p class="syllabus-item-desc">打通从公域内容到私域留存的完整路径，掌握把流量变成客户的核心转化逻辑。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">04</span>
+                    <span class="item-name">品牌种草实战项目拆解</span>
+                </div>
+                <p class="syllabus-item-desc">以真实品牌项目为案例，拆解种草内容从策划到落地的全过程与关键决策节点。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">05</span>
+                    <span class="item-name">矩阵运营如何帮企业提效</span>
+                </div>
+                <p class="syllabus-item-desc">了解多账号矩阵的搭建逻辑，学会用规模化内容生产降本增效、放大品牌声量。</p>
+            </div>
+
+
+            <!-- ==========================================
+                 第三周 · 视频内容专项
+                 ========================================== -->
+            <div class="week-section-header">
+                第三周 · 视频内容专项
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">01</span>
+                    <span class="item-name">四大常见内容类型的脚本结构</span>
+                </div>
+                <p class="syllabus-item-desc">拆解干货、情绪、测评、种草四类视频的脚本框架，让每条内容都有结构支撑。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">02</span>
+                    <span class="item-name">视频内容类型与策划思路</span>
+                </div>
+                <p class="syllabus-item-desc">梳理短视频内容的常见形态与选择逻辑，帮你在账号定位阶段做出更清晰的判断。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">03</span>
+                    <span class="item-name">IP账号运营规划</span>
+                </div>
+                <p class="syllabus-item-desc">从人设定位到内容节奏，学会为一个IP账号制定可持续执行的运营战略规划。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">01</span>
+                    <span class="item-name">口播内容制作技巧</span>
+                </div>
+                <p class="syllabus-item-desc">掌握口播脚本撰写、镜头表现与剪辑节奏的核心技巧，快速出品高完播率的内容。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">05</span>
+                    <span class="item-name">信息流项目拆解复盘</span>
+                </div>
+                <p class="syllabus-item-desc">以真实信息流项目为样本，复盘从素材测试到数据优时的完整投放运营链路。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">06</span>
+                    <span class="item-name">投流</span>
+                </div>
+                <p class="syllabus-item-desc">建立付费投流的基础认知，理解预算分配、人群定向与跑量逻辑的核心原则。</p>
+            </div>
+
+
+            <!-- ==========================================
+                 第四周 · AI运营思维升级
+                 ========================================== -->
+            <div class="week-section-header">
+                第四周 · AI运营思维升级
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">01</span>
+                    <span class="item-name">运营AI基础科普</span>
+                </div>
+                <p class="syllabus-item-desc">帮运营人建立对AI工具的基本认知，搞清楚主流工具的能力边界与适用场景。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">02</span>
+                    <span class="item-name">运营场景下提示词工程使用技巧</span>
+                </div>
+                <p class="syllabus-item-desc">结合选题、文案、数据分析等真实运营场景，教你写出能稳定出好结果的提示词。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">03</span>
+                    <span class="item-name">搭建AI工作流方法</span>
+                </div>
+                <p class="syllabus-item-desc">学会用工作流工具将重复性运营任务自动化，从单点用AI升级为系统化AI提效。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">04</span>
+                    <span class="item-name">AI赋能：用AI做选题调研和选题库</span>
+                </div>
+                <p class="syllabus-item-desc">用AI工具批量抓取和整理爆款内容，快速搭建可长期迭代的选题素材数据库。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">05</span>
+                    <span class="item-name">AI赋能：用AI生产内容</span>
+                </div>
+                <p class="syllabus-item-desc">掌握AI辅助文案、脚本、图片生产的完整流程，大幅提升内容产出速度与一致性。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">06</span>
+                    <span class="item-name">AI赋能：AI辅助竞品调研与数据复盘</span>
+                </div>
+                <p class="syllabus-item-desc">借助AI工具快速消化竞品信息、提炼数据规律，让运营决策更有依据、效率更高。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">07</span>
+                    <span class="item-name">AI运营边界：哪些事AI做，哪些事人做</span>
+                </div>
+                <p class="syllabus-item-desc">厘清人与AI的分工逻辑，避免过度依赖AI工具同时也不浪费AI的真实效率优势。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">08</span>
+                    <span class="item-name">AI对内容策划行业的影响与新思维框架</span>
+                </div>
+                <p class="syllabus-item-desc">从更宏观的视角审视AI如何重塑内容运营职业，建立面向未来的从业者思维方式。</p>
+            </div>
+
+
+            <!-- ==========================================
+                 第五周 · 高薪运营的必经之路
+                 ========================================== -->
+            <div class="week-section-header">
+                第五周 · 高薪运营的必经之路
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">01</span>
+                    <span class="item-name">运营项目规划和策略</span>
+                </div>
+                <p class="syllabus-item-desc">学会从全局视角制定运营项目策略，告别只会执行、不懂规划的初级运营状态。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">02</span>
+                    <span class="item-name">搭建专业运营系统</span>
+                </div>
+                <p class="syllabus-item-desc">构建可复用的内容、数据与协作体系，让日常运营工作从混乱变成有序的系统。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">03</span>
+                    <span class="item-name">运营日常工作模式</span>
+                </div>
+                <p class="syllabus-item-desc">建立高效的日常运营节奏与工作习惯，让每天的时间投入都能积累可见的成果。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">04</span>
+                    <span class="item-name">数据分析</span>
+                </div>
+                <p class="syllabus-item-desc">掌握运营人必会的数据看板与分析方法，学会用数据判断内容表现并指导下一步决策。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">05</span>
+                    <span class="item-name">达人筛选标准与投放逻辑</span>
+                </div>
+                <p class="syllabus-item-desc">建立科学的KOL/KOC筛选体系，理解达人投放从选号到复盘的完整决策逻辑。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">06</span>
+                    <span class="item-name">如何管理好一个运营团队</span>
+                </div>
+                <p class="syllabus-item-desc">学习运营团队的目标拆解、协作机制与人员管理方法，为晋升管理岗提前做准备。</p>
+            </div>
+
+
+            <!-- ==========================================
+                 第六周 · 就业求职
+                 ========================================== -->
+            <div class="week-section-header">
+                第六周 · 就业求职
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">01</span>
+                    <span class="item-name">月入过万的简历是如何写出来的？</span>
+                </div>
+                <p class="syllabus-item-desc">拆解高薪运营简历的核心要素与写法套路，让你的经历在HR眼中显得有竞争力。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">02</span>
+                    <span class="item-name">简历投递策略</span>
+                </div>
+                <p class="syllabus-item-desc">掌握投递平台选择、时机把握与批量投递技巧，提升简历被看见和被回复的概率。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">03</span>
+                    <span class="item-name">面试流程介绍与求职节奏管理</span>
+                </div>
+                <p class="syllabus-item-desc">搞清楚运营岗位的完整面试流程，学会合理安排求职进度、避免错失好机会。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">04</span>
+                    <span class="item-name">面试高频问题拆解和回答框架</span>
+                </div>
+                <p class="syllabus-item-desc">针对运营岗位面试中最常见的问题，提供可直接套用的回答结构和话术示范。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">05</span>
+                    <span class="item-name">作品集的整理和包装</span>
+                </div>
+                <p class="syllabus-item-desc">将课程期间的实战练习整理成有说服力的作品集，让你在面试中拿出真实的"证明"。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">06</span>
+                    <span class="item-name">模拟面试和面试复盘</span>
+                </div>
+                <p class="syllabus-item-desc">通过仿真模拟面试找出表达盲点，复盘后精准改进，在真实面试前把状态调到最佳。</p>
+            </div>
+
+            <div class="syllabus-item">
+                <div class="syllabus-item-title">
+                    <span class="item-num">07</span>
+                    <span class="item-name">真实面试录音</span>
+                </div>
+                <p class="syllabus-item-desc">听真实学员的面试全程录音，感受实际对话节奏，从他人案例中吸取经验与教训。</p>
+            </div>
+
+
+            <!-- ==========================================
+                 EXTRA BENEFITS 额外福利
+                 ========================================== -->
+            <div style="margin-top: 35px;">
+                <!-- 模块标题 (PART 2) -->
+                <div class="module-header">
+                    <div class="module-title-left">
+                        <span class="module-cn">求职三板斧</span>
+                        <span class="module-en">EXCLUSIVE BENEFITS</span>
+                    </div>
+                    <div class="module-title-right">
+                        <span class="module-part-tag">PART 2</span> <!-- 序号顺延为 PART 2 -->
+                        <span class="module-part-sub">career path</span>
+                    </div>
+                </div>
+
+                <div class="extra-box">
+                    <div class="extra-item">
+                        <span class="extra-icon">加餐①</span>
+                        <div class="extra-text">
+                            <h4>0经验背调通关大法</h4>
+                            <p>教你在无工作经历的情况下顺利通过背景调查，提前消除用人单位的顾虑与疑虑。</p>
+                        </div>
+                    </div>
+                    <div class="extra-item">
+                        <span class="extra-icon">加餐②</span>
+                        <div class="extra-text">
+                            <h4>薪资谈判术：让HR主动给你加价</h4>
+                            <p>掌握薪资谈判的节奏与话术技巧，让你在offer阶段不被动接受、争取更高起薪。</p>
+                        </div>
+                    </div>
+                    <div class="extra-item">
+                        <span class="extra-icon">加餐③</span>
+                        <div class="extra-text">
+                            <h4>转行新人的快速上手指南</h4>
+                            <p>入职第一个月如何建立信任、快速出成果，帮你平稳度过转行后最关键的适应期。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
